@@ -11,6 +11,10 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # also under python3 -I
+import directory_text  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = 'openclaw/brewpage-publish'
 BODY = 'skills/brewpage-publish/'
@@ -18,7 +22,9 @@ BODY = 'skills/brewpage-publish/'
 ADDONS = {'agent-plugin': 'brewpage-agent-plugin', 'integrations/antigravity-plugin': 'brewpage-antigravity'}
 CATALOG, CATALOG_BASE = 'catalogs/buildwithclaude', 'agent-plugin'
 # Script-free edition for the Claude plugin directory: text files only, one hosted MCP server.
-DIRECTORY, DIRECTORY_SUFFIXES = 'claude-directory', {'.md', '.json', '.svg'}
+DIRECTORY, DIRECTORY_SUFFIXES = directory_text.FOLDER, {'.md', '.json', '.svg'}
+# Digests live beside this script: a file inside the folder that names its settings files is refused by the directory.
+DIRECTORY_DIGESTS = 'tools/release/claude-directory.json'
 DIRECTORY_MCP = {'mcpServers': {'brewpage': {'type': 'http', 'url': 'https://brewpage.app/mcp'}}}
 # Released archive -> (folder, file name prefix, entry name prefix, entry year).
 ARCHIVES = {
@@ -180,11 +186,11 @@ def catalog(repo, git_dir, base_ref, version):
 
 
 def directory(repo, write):
-    """Prove the Claude directory edition holds no executable content; write or compare its digests."""
+    """Prove the Claude directory edition holds no executable content or refused text; write or compare its digests."""
     root = repo / DIRECTORY
-    provenance = load(root / 'PROVENANCE.json')
+    provenance = load(repo / DIRECTORY_DIGESTS)
     rows = []
-    for path in sorted(path for path in root.rglob('*') if not path.is_dir() and path != root / 'PROVENANCE.json'):
+    for path in sorted(path for path in root.rglob('*') if not path.is_dir()):
         name, data = path.relative_to(root).as_posix(), path.read_bytes()
         known = path.suffix in DIRECTORY_SUFFIXES or name == 'LICENSE'
         if not known or path.is_symlink() or path.stat().st_mode & 0o111 or data.startswith(b'#!'):
@@ -197,11 +203,14 @@ def directory(repo, write):
         fail(f'{DIRECTORY} must declare the hosted MCP server only')
     if re.search(r'^allowed-tools|!`|curl |npx |```(?:ba|z)?sh', skill, re.M):
         fail(f'{DIRECTORY} skill must not grant tools or run commands')
+    refused = directory_text.findings(directory_text.working(repo))
+    if refused:
+        fail(f'{DIRECTORY} holds text the directory refuses:\n' + '\n'.join(refused))
     if write:
         provenance.update(version=plugin['version'], files=rows)
-        save(root / 'PROVENANCE.json', provenance)
+        save(repo / DIRECTORY_DIGESTS, provenance)
     elif (provenance['version'], provenance['files']) != (plugin['version'], rows):
-        fail(f'{DIRECTORY}/PROVENANCE.json is stale; run: addons.py directory')
+        fail(f'{DIRECTORY_DIGESTS} is stale; run: addons.py directory')
     print(f'DIRECTORY {DIRECTORY} {plugin["version"]}: {len(rows)} text files, hosted MCP only')
 
 

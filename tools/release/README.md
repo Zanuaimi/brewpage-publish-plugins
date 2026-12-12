@@ -188,16 +188,25 @@ for byte, with the same mode.
 ## Claude directory edition
 
 `claude-directory/` is the script-free plugin for the Claude plugin directory: one
-Markdown skill, the hosted MCP server and its own privacy policy. It vendors
+Markdown skill, the hosted MCP server and its own privacy policy, a section of its
+README. It vendors
 nothing and has no archive or tag: the directory reads the folder from `main`, so a
 push there is a new version for its review. After an edit:
 
 1. Raise `version` in `claude-directory/.claude-plugin/plugin.json`. If the plugin or
-   the server handles data in another way, update `claude-directory/PRIVACY.md`.
+   the server handles data in another way, update the "Privacy policy" section of
+   `claude-directory/README.md`; `privacyPolicyUrl` points at its anchor.
 2. `claude plugin validate --strict claude-directory`
-3. `python3 tools/release/addons.py directory` rewrites the version and file digests in
-   its `PROVENANCE.json`. It refuses scripts, executable modes, tool grants, hooks and
-   any server other than `https://brewpage.app/mcp`. `addons.py check` repeats the test.
+3. `python3 tools/release/directory_text.py` finds text the directory refuses: commands,
+   variables, settings file names and web or email addresses. Addresses may stay in the
+   README, the license and the link fields of the manifest and the server file, and only
+   while no other text names those files or fields. `--ref` reads a commit; `8c12432`, the
+   refused 1.0.1, must fail.
+4. `python3 tools/release/addons.py directory` runs that check, then rewrites the version
+   and file digests in `tools/release/claude-directory.json`, kept outside the folder
+   because it names settings files. It refuses scripts, executable modes, tool grants,
+   hooks and any server other than `https://brewpage.app/mcp`. `addons.py check` repeats
+   the test.
 
 ## Limits
 
