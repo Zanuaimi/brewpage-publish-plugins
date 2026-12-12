@@ -1,0 +1,27 @@
+{
+  "name": "brewpage",
+  "displayName": "BrewPage",
+  "version": "1.0.0",
+  "description": "Publish HTML pages, Markdown and small sites to BrewPage and get an HTTPS link, then read, update or delete them in the same conversation. Works through the BrewPage MCP server only; no account needed.",
+  "author": {
+    "name": "Maksim Kochetkov",
+    "email": "info@brewpage.app",
+    "url": "https://brewpage.app"
+  },
+  "homepage": "https://brewpage.app",
+  "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
+  "license": "MIT",
+  "keywords": [
+    "brewpage",
+    "publishing",
+    "html-hosting",
+    "markdown",
+    "static-site",
+    "mcp"
+  ],
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/claude-directory/README.md",
+  "supportUrl": "https://brewpage.app/help",
+  "privacyPolicyUrl": "https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/claude-directory/PRIVACY.md",
+  "termsOfServiceUrl": "https://brewpage.app/terms"
+}

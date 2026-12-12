@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "catalog": "Claude plugin directory",
+  "base": {
+    "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
+    "tag": "brewpage-agent-plugin-v1.1.5",
+    "commit": "e45138cf8e9239c90828ab27711cddc1e54e701b",
+    "directory": "agent-plugin"
+  },
+  "hostEntry": "skills/brewpage-publish/SKILL.md",
+  "hostPolicy": "Declared MCP server only; no scripts, hooks, agents, tool grants or REST route",
+  "files": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "mode": "0644",
+      "sha256": "237f8e23fbc2332e1580b7cf4c81d056b9c05b7aa09aaa80e4a91886f0d22457"
+    },
+    {
+      "path": ".mcp.json",
+      "mode": "0644",
+      "sha256": "f51873b0069094ecdc9627efc6662bac8aa3628c1a6238d0a9d19d0964526338"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "0644",
+      "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
+    },
+    {
+      "path": "PRIVACY.md",
+      "mode": "0644",
+      "sha256": "144a95b9fd3742e3a6e4df87c86432ded866ec25f6bbb5decbbe936cb22d5c66"
+    },
+    {
+      "path": "README.md",
+      "mode": "0644",
+      "sha256": "7df91027f00a664f19464b5148d9140b889f4667776269cbe7c5891954c786e3"
+    },
+    {
+      "path": "assets/icon.svg",
+      "mode": "0644",
+      "sha256": "e9e8ac20ddc155d71fb569abe94d0bd9ea5cc964b7635bbdff8203b5a5a3e5d7"
+    },
+    {
+      "path": "skills/brewpage-publish/SKILL.md",
+      "mode": "0644",
+      "sha256": "088e7b28ac608c26c08827aa68ade318c3721371f9edc1772c74ba1a79294b50"
+    }
+  ]
+}

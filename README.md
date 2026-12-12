@@ -20,6 +20,7 @@ custom domains and ownership. Both can be installed from a local checkout.
 | Host | Folder | Install or use | Guide |
 | --- | --- | --- | --- |
 | Claude Code, Grok Build, Cursor, GitHub Copilot | `agent-plugin/` | In Claude Code, register the local checkout as a marketplace and run `/plugin install brewpage@brewpage`. The skill prefers compatible MCP and can select protected REST before writing. | [README](agent-plugin/README.md) |
+| Claude plugin directory | `claude-directory/` | Script-free edition: one Markdown skill and the hosted MCP server; directory listing pending. To try it, run `claude --plugin-dir ./claude-directory` from the checkout. | [README](claude-directory/README.md) |
 | Google Antigravity | `integrations/antigravity-plugin/` | From the checkout, run `agy plugin install ./integrations/antigravity-plugin`. Writes use connected MCP. The optional local setup uses `brewpage-mcp@3.0.0`. | [README](integrations/antigravity-plugin/README.md) |
 | Qwen Code | `qwen/` | `qwen extensions install /absolute/path/to/qwen` from `brewpage-qwen-1.1.6.zip` | [README](qwen/README.md) |
 | DeepSeek Harness | `deepseek/` | `dsh plugin --profile brewpage add ./dsh-brewpage-1.1.6.tgz` | [README](deepseek/README.md) |

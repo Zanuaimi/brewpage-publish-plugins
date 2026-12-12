@@ -1,4 +1,4 @@
-"""Add-on packages (agent-plugin, Antigravity, BuildWithClaude): refresh, catalog, zip, check. Usage: README.md."""
+"""Add-on packages (agent-plugin, Antigravity, BuildWithClaude, Claude directory): refresh, catalog, directory, zip, check."""
 import argparse
 import hashlib
 import io
@@ -17,6 +17,9 @@ BODY = 'skills/brewpage-publish/'
 # Folders vendored from the OpenClaw tree -> User-Agent product.
 ADDONS = {'agent-plugin': 'brewpage-agent-plugin', 'integrations/antigravity-plugin': 'brewpage-antigravity'}
 CATALOG, CATALOG_BASE = 'catalogs/buildwithclaude', 'agent-plugin'
+# Script-free edition for the Claude plugin directory: text files only, one hosted MCP server.
+DIRECTORY, DIRECTORY_SUFFIXES = 'claude-directory', {'.md', '.json', '.svg'}
+DIRECTORY_MCP = {'mcpServers': {'brewpage': {'type': 'http', 'url': 'https://brewpage.app/mcp'}}}
 # Released archive -> (folder, file name prefix, entry name prefix, entry year).
 ARCHIVES = {
     'agent-plugin': ('agent-plugin', 'brewpage-agent-plugin', '', 1980),
@@ -176,6 +179,32 @@ def catalog(repo, git_dir, base_ref, version):
     print(f'REBASED {CATALOG} {version} on {base_ref}')
 
 
+def directory(repo, write):
+    """Prove the Claude directory edition holds no executable content; write or compare its digests."""
+    root = repo / DIRECTORY
+    provenance = load(root / 'PROVENANCE.json')
+    rows = []
+    for path in sorted(path for path in root.rglob('*') if not path.is_dir() and path != root / 'PROVENANCE.json'):
+        name, data = path.relative_to(root).as_posix(), path.read_bytes()
+        known = path.suffix in DIRECTORY_SUFFIXES or name == 'LICENSE'
+        if not known or path.is_symlink() or path.stat().st_mode & 0o111 or data.startswith(b'#!'):
+            fail(f'{DIRECTORY}/{name} is not a plain text file of this edition')
+        if path.suffix == '.svg' and re.search(rb'<script|\son\w+\s*=|javascript:', data, re.I):
+            fail(f'{DIRECTORY}/{name} carries script')
+        rows.append({'path': name, 'mode': '0644', 'sha256': sha(data)})
+    plugin, skill = load(root / '.claude-plugin/plugin.json'), (root / BODY / 'SKILL.md').read_text(encoding='utf8')
+    if load(root / '.mcp.json') != DIRECTORY_MCP or set(plugin) & {'hooks', 'mcpServers', 'commands', 'agents', 'lspServers'}:
+        fail(f'{DIRECTORY} must declare the hosted MCP server only')
+    if re.search(r'^allowed-tools|!`|curl |npx |```(?:ba|z)?sh', skill, re.M):
+        fail(f'{DIRECTORY} skill must not grant tools or run commands')
+    if write:
+        provenance.update(version=plugin['version'], files=rows)
+        save(root / 'PROVENANCE.json', provenance)
+    elif (provenance['version'], provenance['files']) != (plugin['version'], rows):
+        fail(f'{DIRECTORY}/PROVENANCE.json is stale; run: addons.py directory')
+    print(f'DIRECTORY {DIRECTORY} {plugin["version"]}: {len(rows)} text files, hosted MCP only')
+
+
 def archive(git_dir, ref, package):
     """Deterministic release ZIP of a package at ref: byte-sorted names, fixed date, deflate 9, Unix modes."""
     folder, _, prefix, year = ARCHIVES[package]
@@ -244,7 +273,7 @@ def check(git_dir, upstream):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['refresh', 'catalog', 'zip', 'check'])
+    parser.add_argument('command', choices=['refresh', 'catalog', 'directory', 'zip', 'check'])
     parser.add_argument('--repo', type=Path, default=ROOT, help='working tree to update (default: this checkout)')
     parser.add_argument('--git', type=Path, default=ROOT, help='repository that holds the refs (default: this checkout)')
     parser.add_argument('--upstream', type=Path, help='local claude-brewcode clone (refresh, check)')
@@ -255,7 +284,7 @@ def main():
     parser.add_argument('--package', choices=sorted(ARCHIVES), help='archive to build (zip)')
     parser.add_argument('--out', type=Path, help='output directory (zip)')
     args = parser.parse_args()
-    need = {'refresh': ('upstream', 'commit', 'version'), 'catalog': ('base_ref', 'version'),
+    need = {'refresh': ('upstream', 'commit', 'version'), 'catalog': ('base_ref', 'version'), 'directory': (),
             'zip': ('ref', 'package', 'out'), 'check': ('upstream',)}[args.command]
     missing = [name for name in need if getattr(args, name) is None]
     if missing:
@@ -266,12 +295,17 @@ def main():
         refresh(args.repo, args.upstream, args.commit, args.version)
     elif args.command == 'catalog':
         catalog(args.repo, args.git, args.base_ref, args.version)
+    elif args.command == 'directory':
+        directory(args.repo, write=True)
     elif args.command == 'zip':
         args.out.mkdir(parents=True, exist_ok=True)
         path = args.out / archive_name(args.git, args.ref, args.package)
         path.write_bytes(archive(args.git, args.ref, args.package))
         print(f'WROTE {path} {sha(path.read_bytes())}')
     else:
+        directory(args.repo, write=False)
+        # An ignore rule can hide .mcp.json: the committed folder must equal the checked one.
+        same(args.git, 'HEAD', args.repo, DIRECTORY)
         check(args.git, args.upstream)
         print('OK add-on archives and replays reproduce')
 

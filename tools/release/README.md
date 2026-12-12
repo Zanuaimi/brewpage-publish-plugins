@@ -5,7 +5,9 @@ Rebuilds everything a release of the six host packages (`qwen/`, `deepseek/`,
 the vendored publishing skill, the archives, the manifests and receipts,
 `PROVENANCE.json` and `SHASUMS256.txt`. The add-on packages `agent-plugin/`,
 `integrations/antigravity-plugin/` and `catalogs/buildwithclaude/` have their own
-tags and use `addons.py` ([Add-on packages](#add-on-packages)).
+tags and use `addons.py` ([Add-on packages](#add-on-packages)). `claude-directory/`
+is written by hand; `addons.py` keeps only its digests
+([Claude directory edition](#claude-directory-edition)).
 
 Release 1.0.5 is the reference: `check.sh` rebuilds it from tag `v1.0.4` plus
 upstream commit `48255159` and gets the committed tree and the published
@@ -19,7 +21,7 @@ release assets byte for byte.
 | `release.py` | `vendor`, `build`, `outputs`, `assets` (and `reset`, used by `check.sh`) |
 | `generate.sh` | `vendor`, `npm pack` in `deepseek/`, `build`; writes into the checkout |
 | `check.sh` | Rebuilds a committed release in a temp dir and compares; the checkout is only read |
-| `addons.py` | Add-on packages: `refresh`, `catalog`, `zip`, `check` |
+| `addons.py` | Add-on packages: `refresh`, `catalog`, `directory`, `zip`, `check` |
 
 ## Inputs
 
@@ -182,6 +184,20 @@ published archives of agent-plugin 1.1.1 to 1.1.5 and BuildWithClaude 1.1.2 to
 1.1.6 and compares their SHA-256. It then replays the 1.1.2 refresh and the 1.1.3
 catalog rebase from their parent commits. Every package file must come out byte
 for byte, with the same mode.
+
+## Claude directory edition
+
+`claude-directory/` is the script-free plugin for the Claude plugin directory: one
+Markdown skill, the hosted MCP server and its own privacy policy. It vendors
+nothing and has no archive or tag: the directory reads the folder from `main`, so a
+push there is a new version for its review. After an edit:
+
+1. Raise `version` in `claude-directory/.claude-plugin/plugin.json`. If the plugin or
+   the server handles data in another way, update `claude-directory/PRIVACY.md`.
+2. `claude plugin validate --strict claude-directory`
+3. `python3 tools/release/addons.py directory` rewrites the version and file digests in
+   its `PROVENANCE.json`. It refuses scripts, executable modes, tool grants, hooks and
+   any server other than `https://brewpage.app/mcp`. `addons.py check` repeats the test.
 
 ## Limits
 
