@@ -188,14 +188,13 @@ for byte, with the same mode.
 ## Claude directory edition
 
 `claude-directory/` is the script-free plugin for the Claude plugin directory: one
-Markdown skill, the hosted MCP server and its own privacy policy, a section of its
-README. It vendors
+Markdown skill, the hosted MCP server and its own privacy policy. It vendors
 nothing and has no archive or tag: the directory reads the folder from `main`, so a
 push there is a new version for its review. After an edit:
 
 1. Raise `version` in `claude-directory/.claude-plugin/plugin.json`. If the plugin or
-   the server handles data in another way, update the "Privacy policy" section of
-   `claude-directory/README.md`; `privacyPolicyUrl` points at its anchor.
+   the server handles data in another way, update `claude-directory/PRIVACY.md`, the
+   only copy of the policy. Keep its path: the directory listing stores that link.
 2. `claude plugin validate --strict claude-directory`
 3. `python3 tools/release/directory_text.py` finds text the directory refuses: commands,
    variables, settings file names and web or email addresses. Addresses may stay in the

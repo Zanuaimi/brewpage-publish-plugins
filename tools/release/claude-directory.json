@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "catalog": "Claude plugin directory",
   "base": {
     "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
@@ -14,7 +14,7 @@
     {
       "path": ".claude-plugin/plugin.json",
       "mode": "0644",
-      "sha256": "6da4d207b355adaee6f9b34517d006f3dd82e34fc48d6553a4b4b40252ed9934"
+      "sha256": "bae42e58cfc9b5ae92519a6e337c437c46a97007cef12055ae4dc3f9f386e365"
     },
     {
       "path": ".mcp.json",
@@ -27,9 +27,14 @@
       "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
     },
     {
+      "path": "PRIVACY.md",
+      "mode": "0644",
+      "sha256": "d7884b86faa7a77688b44a383e7aef7d235af1f604c010d77bd43739c343c9e8"
+    },
+    {
       "path": "README.md",
       "mode": "0644",
-      "sha256": "b8a094919157becc13c0c803a06821da2d63e7b367bf76fb0007ca938aed8782"
+      "sha256": "ef979cc6f577e5b7d2e38ec862bf51d6344c0f394cfa54f0c363e300b139ea2d"
     },
     {
       "path": "assets/icon.svg",
