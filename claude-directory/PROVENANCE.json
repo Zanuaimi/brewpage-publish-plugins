@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "catalog": "Claude plugin directory",
   "base": {
     "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
@@ -14,7 +14,7 @@
     {
       "path": ".claude-plugin/plugin.json",
       "mode": "0644",
-      "sha256": "237f8e23fbc2332e1580b7cf4c81d056b9c05b7aa09aaa80e4a91886f0d22457"
+      "sha256": "fcd4bfe3e4bc4f406013aa3d2e797e1458b54c9b7510711c6161aefe43f329cd"
     },
     {
       "path": ".mcp.json",
@@ -29,12 +29,12 @@
     {
       "path": "PRIVACY.md",
       "mode": "0644",
-      "sha256": "144a95b9fd3742e3a6e4df87c86432ded866ec25f6bbb5decbbe936cb22d5c66"
+      "sha256": "fe2f839f611de610165dfd357ca4aa4cca42bdcd803c50bb5b9901d91e3161fe"
     },
     {
       "path": "README.md",
       "mode": "0644",
-      "sha256": "7df91027f00a664f19464b5148d9140b889f4667776269cbe7c5891954c786e3"
+      "sha256": "1c5edb0de40cead67c4e0240f56873b09d083e673e1961fd8cafb88077623ede"
     },
     {
       "path": "assets/icon.svg",
@@ -44,7 +44,7 @@
     {
       "path": "skills/brewpage-publish/SKILL.md",
       "mode": "0644",
-      "sha256": "088e7b28ac608c26c08827aa68ade318c3721371f9edc1772c74ba1a79294b50"
+      "sha256": "b663c9101585e709020910ffa036238d062472fbcec0d1f8500eaeff71978c72"
     }
   ]
 }

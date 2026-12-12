@@ -1,8 +1,8 @@
 {
   "name": "brewpage",
   "displayName": "BrewPage",
-  "version": "1.0.0",
-  "description": "Publish HTML pages, Markdown and small sites to BrewPage and get an HTTPS link, then read, update or delete them in the same conversation. Works through the BrewPage MCP server only; no account needed.",
+  "version": "1.0.1",
+  "description": "Publish HTML pages, Markdown and small sites to BrewPage and get an HTTPS link, then read, update or delete them in the same conversation. Works through the BrewPage MCP server only. Without a BrewPage account pages are link-only.",
   "author": {
     "name": "Maksim Kochetkov",
     "email": "info@brewpage.app",

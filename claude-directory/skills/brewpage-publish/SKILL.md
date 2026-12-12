@@ -29,7 +29,7 @@ Then call `publish` once:
 | Site of text files | `{"kind": "site", "files": [{"path": "index.html", "content": "..."}]}` |
 
 - Keep supplied text and markup unchanged. For a page you write, put its title in `<title>`.
-- By default the page is unlisted: anyone who has the link can open it. Add `"public": true` only when the user wants a public, listed page. Add `password` or `ttlDays` only when the user asks, with the exact value they gave.
+- The page is link-only: anyone who has the link can open it, and it is not listed. Add `"public": true` only when the user wants a public, listed page. Listing takes a connected BrewPage account; without one the page stays link-only and the result says so, so tell the user that. Add `password` or `ttlDays` only when the user asks, with the exact value they gave.
 - If the user wants the page in their BrewPage account, add `"requireAccount": true`. It decides who owns the page, not who can open it. If the tool answers that an account is needed, ask the user to sign in to BrewPage and wait.
 
 Then tell the user, using only what the tool returned: the exact link, who can open it, when it expires, and any notice.
@@ -53,7 +53,7 @@ Both need proof of ownership: a connected owning account, the management link al
 
 - A `link` already names the publication: send it without `kind`, `namespace` and `id`. Send `manageUrl` without any of them.
 - Update: call `update_publication` with the proof and the complete new `content`, for example `{"link": "https://...", "ownerToken": "...", "content": "..."}`. For a site send every file and its `entry`. If you do not have the current text, read it first and change only what the user asked for. The link stays the same.
-- Hide from or show in the public gallery, change the title or the password: `publication_settings`.
+- Hide from the public gallery or change the password: `publication_settings`. Changing the title or showing a page in the gallery takes a connected BrewPage account.
 - Delete: call `delete_publication` only when the user asks to delete that publication. Deletion cannot be undone.
 
 ## If something fails

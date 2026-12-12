@@ -49,9 +49,10 @@ BrewPage uses the data to host and show the publication, to let its owner manage
 it, and to keep the service safe and working.
 
 - **Published content** is stored until the lifetime ends or until you delete it:
-  up to 30 days without an account, up to 90 with a free profile. An unlisted page
-  opens for anyone who has its link. A public page is also listed in the BrewPage
-  gallery and can appear in search engines.
+  up to 30 days without an account, up to 90 with a free profile. A page
+  published without a BrewPage account is link-only: it opens for anyone who has
+  its link and is not listed. With a connected account you can publish a public
+  page, which is listed in the BrewPage gallery and can appear in search engines.
 - **The network address** a page was published from is stored with the page.
 - **The owner token** is stored only as a one-way hash.
 - **Request records** hold the network address, time, request path, result and
