@@ -19,7 +19,7 @@ Run `python3 verify-isolation.py --recipes` in the 1.1.6 package to check archiv
 
 ## Install
 
-Requires Node.js 24 (verified with `24.19.0` for 1.0.0 and `24.15.0` for 1.0.5 to 1.0.8), pnpm `12.15.0`, and DeepSeek Harness `0.2.1-rc.2`. From this extracted directory:
+Requires Node.js 24 (verified with `24.19.0` for 1.0.0 and `24.15.0` for 1.0.5 to 1.0.8), pnpm `12.15.0`, and DeepSeek Harness `0.2.1-rc.1` or newer (verified with `0.2.1-rc.2`). From this extracted directory:
 
 ```sh
 npm pack --ignore-scripts
